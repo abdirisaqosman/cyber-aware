@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cyber Aware
 
-## Getting Started
+A browser-based security-awareness trainer. No lecture, no quiz-bank of trivia — you practice the actual skill: spot the phishing email, catch the lookalike URL, pick the right move in a social-engineering scenario, build a password that would actually hold up.
 
-First, run the development server:
+## Play
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What it covers
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Phishing emails** — 10 realistic examples (6 phishing, 4 legitimate), each with the specific red flags that give it away.
+- **Lookalike URLs** — 10 examples covering subdomain tricks, character substitution, raw IPs, and shortened links.
+- **Social-engineering scenarios** — 6 real-world situations (pretexting, baiting, tailgating, business email compromise, public Wi-Fi, shoulder surfing) with multiple-choice responses and explanations.
+- **Password builder** — type a password and get a live strength score (length, character variety, common-password and pattern detection) against a target score.
 
-## Learn More
+Questions are drawn from all four categories and interleaved, then shuffled per playthrough. Every answer — right or wrong — shows an explanation before moving on, and the results screen reviews everything you missed.
 
-To learn more about Next.js, take a look at the following resources:
+## Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `lib/content/` — the question banks (phishing emails, URLs, scenarios, password prompts)
+- `lib/game/types.ts` — question type definitions
+- `lib/game/questionBank.ts` — shuffles and interleaves the content into one run
+- `lib/game/passwordStrength.ts` — the password scoring heuristic
+- `components/` — one card component per question type, plus the feedback panel and results screen
+- `app/page.tsx` — the game loop (intro → question → feedback → results)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Nothing is sent anywhere — it's a static client-side app, no backend, no accounts.
